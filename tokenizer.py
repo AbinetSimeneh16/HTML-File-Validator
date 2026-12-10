@@ -103,7 +103,7 @@ def token(html):
             tok,p,line=read_comment(html,p,line)
             if tok is None:
                 print("Error: unfinished comment at line",line)
-                return tokens
+                return None
             tokens.append(tok)
         elif html[p:p+9].upper()=="<!DOCTYPE":
             tok,p,line=read_doctype(html,p,line)
@@ -116,41 +116,9 @@ def token(html):
             tok,p,line=read_tag(html,p,line)
             if tok is None:
                 print("Error: unfinished tag at line",line)
-                return tokens
+                return None
             if tok["type"] == "error":
                 print("Error:", tok["message"], "at line", tok["line"])
-                return tokens
+                return None
             tokens.append(tok)
     return tokens
-html = """<!DOCTYPE html>
-<html>
-<head>
-    <!-- Page information -->
-    <title>My Website</title>
-</head>
-<body>
-    <h1>Hello World</h1>
-    <p>This is a test.</p>
-    <img src="photo.jpg" alt="A > B">
-    <br>
-</body>
-</html>"""
-
-result = token(html)
-
-for item in result:
-    print(item)
-html = "<!-- This comment never ends"
-
-result = token(html)
-print(result)
-html = '<p title="Hello World>'
-
-result = token(html)
-print(result)
-html = "< p>"
-result = token(html)
-print(result)
-html = "< /p>"
-result = token(html)
-print(result)
